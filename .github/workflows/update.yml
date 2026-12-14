@@ -1,0 +1,33 @@
+name: update
+on:
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go run .
+      - name: Commit when the list changed
+        env:
+          GIT_AUTHOR_NAME: Max
+          GIT_AUTHOR_EMAIL: 4347218+oter@users.noreply.github.com
+          GIT_COMMITTER_NAME: Max
+          GIT_COMMITTER_EMAIL: 4347218+oter@users.noreply.github.com
+        run: |
+          git add README.md categories/*.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Update jobs"
+          git push origin HEAD:main
