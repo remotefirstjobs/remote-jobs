@@ -1,0 +1,41 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.svg">
+    <img alt="Remote Jobs by Remote First Jobs: the newest remote jobs by category, updated daily" src=".github/assets/hero-light.svg">
+  </picture>
+</p>
+
+# Remote Jobs
+
+The newest remote jobs by category, updated daily from [Remote First Jobs](https://remotefirstjobs.com). Each title opens the job page on remotefirstjobs.com.
+
+## Newest jobs
+
+| Job | Company | Category | Salary | Location | Posted |
+| --- | --- | --- | --- | --- | --- |
+{{range .Newest -}}
+| [{{escape .Title}}]({{.URL}}) | {{escape .Company}} | [{{.Category.Title}}](categories/{{.Category.Value}}.md) | {{salary .SalaryMin .SalaryMax}} | {{location .Locations}} | {{posted .PublishedAt}} |
+{{end}}
+## Jobs by category
+
+| Category | Newest job posted |
+| --- | --- |
+{{range .Categories -}}
+| [{{.Title}}](categories/{{.Value}}.md) | {{with .Jobs}}{{posted (index . 0).PublishedAt}}{{end}} |
+{{end}}
+## More from Remote First Jobs
+
+- [Remote Jobs API](https://github.com/remotefirstjobs/remote-jobs-api): a free JSON API, no key.
+- [Remote Jobs RSS](https://github.com/remotefirstjobs/remote-jobs-rss): a feed for every category.
+- [Remote Jobs MCP](https://github.com/remotefirstjobs/remote-jobs-mcp): search remote jobs from an AI assistant.
+- [remotefirstjobs.com](https://remotefirstjobs.com)
+
+## How it works
+
+A GitHub Action runs `go run .` once a day, reads the public [jobs API](https://remotefirstjobs.com/jobs-api) and commits when the list changed.
+Jobs appear here at least 24 hours after they go live on the site.
+To run it locally: `go run . -categories qa,design -out /tmp/jobs`.
+
+## License
+
+The code is under the MIT license ([LICENSE](LICENSE)). The job data belongs to Remote First Jobs, under [remotefirstjobs.com/terms](https://remotefirstjobs.com/terms).

@@ -1,0 +1,16 @@
+{{if eq .Value "all_others" -}}
+# Other Remote Jobs
+
+The newest other remote jobs from [Remote First Jobs](https://remotefirstjobs.com), updated daily. Each title opens the job page.
+{{- else -}}
+# Remote {{.Title}} Jobs
+
+The newest remote {{.Title}} jobs from [Remote First Jobs](https://remotefirstjobs.com), updated daily. Each title opens the job page.
+{{- end}}
+
+| Job | Company | Salary | Location | Posted |
+| --- | --- | --- | --- | --- |
+{{range .Jobs -}}
+| [{{escape .Title}}]({{.URL}}) | {{escape .Company}} | {{salary .SalaryMin .SalaryMax}} | {{location .Locations}} | {{posted .PublishedAt}} |
+{{end}}
+[Back to all categories](../README.md)
